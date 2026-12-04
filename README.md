@@ -122,6 +122,7 @@ cp -r ~/.aibridge/room ~/.tailroom/
 2026-12-04，Windows＋Claude Code，獨立的設定資料夾和 8766 埠（不影響正在用的聊天室）：
 - `agent.py --selftest`、`leakcheck.py --selftest`：ALL PASS（leakcheck 四類各放 1 個都抓到，乾淨訊息誤報 0）。
 - 正常連線 200，`Server: tailroom`，標題從 `room.json` 讀到；錯誤 Host：421。
+- 瀏覽器載入網頁：標題和 @ 提示（「打 @claude 叫 AI」）正確，6 則訊息都有顯示，主控台錯誤 0。
 - `--repo-url` 指向一個實際的 repo：@claude 後 5 秒內回覆，正確引用 `CLAUDE.md:9`，讀檔被拒 0 次。
 - 找到並修正一個問題：設定資料夾是 Windows 短檔名路徑（例如 `C:\Users\ABCDEF~1\…`）時，
   Claude 讀檔被拒 2 次；改成啟動時展開成長路徑後，同一個路徑被拒 0 次。
