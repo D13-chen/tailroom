@@ -308,7 +308,7 @@ def main() -> None:
     if not ARGS.repo_url:
         sys.exit("請用 --repo-url 指定要讀的 repo，例如 https://github.com/<owner>/<repo>.git")
     ARGS.project = re.sub(r"\.git$", "", ARGS.repo_url.rstrip("/").split("/")[-1].split(":")[-1]) or "repo"
-    ARGS.repo = ARGS.repo or HOME_DIR / f"ro-{ARGS.project}"
+    ARGS.repo = (ARGS.repo or HOME_DIR / f"ro-{ARGS.project}").resolve()
     if ARGS.agent == "cmd" and not ARGS.cmd:
         sys.exit("--agent cmd 要搭配 --cmd")
     HOME_DIR.mkdir(parents=True, exist_ok=True)
