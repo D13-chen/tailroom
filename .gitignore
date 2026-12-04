@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+# 設定和紀錄都在 ~/.tailroom，不在 repo 裡；以防有人把它們放進來：
+room.json
+*.jsonl
+*.log
+.tailroom/
